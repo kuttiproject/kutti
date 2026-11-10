@@ -18,7 +18,7 @@ var rootCmd = &cli.Command{
 		Use:              "kutti",
 		Short:            "Manage multi-node kubernetes clusters in a local environment",
 		Long:             `Manage multi-node kubernetes clusters in a local environment.`,
-		PersistentPreRun: setverbosity,
+		PersistentPreRun: prerun,
 	},
 	SetFlagsFunc: func(c *cobra.Command) {
 		c.PersistentFlags().BoolP("quiet", "q", false, "produce minimum output")
