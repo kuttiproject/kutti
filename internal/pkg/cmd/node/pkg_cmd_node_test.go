@@ -122,10 +122,10 @@ func TestCPArg(t *testing.T) {
 			},
 		},
 		{
-			arg:           "k8s_worker_node-01:file1",
+			arg:           "k8s-worker-node-01:file1",
 			errorexpected: false,
 			expected: &cparg{
-				nodename:          "k8s_worker_node-01",
+				nodename:          "k8s-worker-node-01",
 				filepath:          "file1",
 				hasnodename:       true,
 				iswindowsfilepath: false,
@@ -158,11 +158,11 @@ func TestCPArg(t *testing.T) {
 			},
 		},
 		{
-			// 63 characters (1 letter + 62 chars) - maximum valid length
-			arg:           "a012345678901234567890123456789012345678901234567890123456789_-:file1",
+			// 24 characters - maximum valid length
+			arg:           "a1234567890123456789012z:file1",
 			errorexpected: false,
 			expected: &cparg{
-				nodename:          "a012345678901234567890123456789012345678901234567890123456789_-",
+				nodename:          "a1234567890123456789012z",
 				filepath:          "file1",
 				hasnodename:       true,
 				iswindowsfilepath: false,
@@ -171,8 +171,8 @@ func TestCPArg(t *testing.T) {
 			},
 		},
 		{
-			// 64 characters - exceeds maximum allowed length
-			arg:           "a012345678901234567890123456789012345678901234567890123456789_--:file1",
+			// 25 characters - exceeds maximum allowed length
+			arg:           "a1234567890123456789012zz:file1",
 			errorexpected: true,
 			expected: &cparg{
 				nodename:          "",
@@ -195,6 +195,18 @@ func TestCPArg(t *testing.T) {
 				localfileexists:   false,
 				localisdirectory:  false,
 			},
+		},
+		{
+			// Ends with hyphen - invalid
+			arg:           "node1-:file1",
+			errorexpected: true,
+			expected:      &cparg{},
+		},
+		{
+			// Contains underscore - invalid
+			arg:           "node_1:file1",
+			errorexpected: true,
+			expected:      &cparg{},
 		},
 		{
 			// Starts with underscore - invalid

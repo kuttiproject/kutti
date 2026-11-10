@@ -598,8 +598,12 @@ func parseCPArg(arg string) (*cparg, error) {
 	// The nodename followed by a colon may not appear at all, in
 	// which case submatch[1] and [2] will be empty, and
 	// submatch[5] will be just the path.
-	//cpargregex, _ := regexp.Compile("^((([A-Z])|([a-z][a-z0-9]{0,9})):){0,1}([^:]*)$")
-	cpargregex, _ := regexp.Compile("^((([A-Za-z])|([a-z][a-z0-9_-]{1,62})):){0,1}([^:]*)$")
+	// The node name pattern comes from kuttilib, so that it cannot drift from
+	// kuttilib.ValidName. It contains no capturing groups, so the submatch
+	// numbers described above do not change.
+	cpargregex := regexp.MustCompile(
+		"^((([A-Za-z])|(" + kuttilib.NamePattern + ")):){0,1}([^:]*)$",
+	)
 
 	results := cpargregex.FindStringSubmatch(arg)
 
