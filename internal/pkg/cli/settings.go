@@ -2,6 +2,8 @@ package cli
 
 import (
 	"encoding/json"
+	"fmt"
+	"os"
 
 	"github.com/kuttiproject/workspace"
 )
@@ -86,8 +88,10 @@ func init() {
 	var err error
 	settingmanager, err = workspace.NewFileConfigManager("config", data)
 
-	// If config manager cannot be initialized, big trouble.
+	// If the settings cannot be loaded, for example because the config
+	// directory cannot be created, kutti cannot run. Say why, and stop.
 	if err != nil {
-		panic(err)
+		fmt.Fprintf(os.Stderr, "Error: could not load kutti settings: %v.\n", err)
+		os.Exit(1)
 	}
 }

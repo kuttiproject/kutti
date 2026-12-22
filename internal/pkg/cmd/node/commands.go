@@ -31,6 +31,7 @@ var nodeCmd = &cli.Command{
 				ValidArgsFunction: NameValidArgs,
 				Short:             "Show details of node",
 				RunE:              nodeShowCommand,
+				SilenceErrors:     true,
 			},
 			SetFlagsFunc: SetClusterFlag,
 		},
@@ -47,7 +48,10 @@ var nodeCmd = &cli.Command{
 			SetFlagsFunc: func(c *cobra.Command) {
 				SetClusterFlag(c)
 
-				c.Flags().BoolP("force", "f", false, "forcibly delete running nodes.")
+				c.Flags().BoolP(
+					"force", "f", false,
+					"forcibly delete running nodes, and remove the node even if its machine cannot be deleted.",
+				)
 			},
 		},
 		{

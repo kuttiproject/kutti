@@ -31,6 +31,7 @@ var clusterCmd = &cli.Command{
 				ValidArgsFunction:     NameValidArgs,
 				Short:                 "Show details of a cluster",
 				RunE:                  clusterShowCommand,
+				SilenceErrors:         true,
 				DisableFlagsInUseLine: true,
 			},
 		},
@@ -68,10 +69,12 @@ var clusterCmd = &cli.Command{
 				SilenceErrors:         true,
 				DisableFlagsInUseLine: true,
 			},
-			// SetFlagsFunc: func(c *cobra.Command) {
-			// 	c.Flags().BoolP("force", "f", false, "forcibly remove cluster")
-			// },
-		},
+			SetFlagsFunc: func(c *cobra.Command) {
+				c.Flags().BoolP(
+					"force", "f", false,
+					"remove the cluster even if its network cannot be deleted, or its driver is not available.",
+				)
+			}},
 		{
 			Cmd: &cobra.Command{
 				Use:           "create CLUSTERNAME",

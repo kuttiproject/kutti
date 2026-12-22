@@ -31,6 +31,7 @@ var versionCmd = &cli.Command{
 				ValidArgsFunction: NameValidArgs,
 				Short:             "Show details of a version",
 				RunE:              versionShowCommand,
+				SilenceErrors:     true,
 			},
 			SetFlagsFunc: SetDriverFlag,
 		},

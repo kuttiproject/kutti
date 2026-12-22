@@ -760,7 +760,7 @@ func nodeSCPCommand(c *cobra.Command, args []string) error {
 
 		return cli.WrapErrorMessagef(
 			1,
-			"'%v' is a directory. Use the --recurse option.",
+			"'%v' is a directory. Use the --recurse option",
 			arg1.filepath,
 		)
 	}

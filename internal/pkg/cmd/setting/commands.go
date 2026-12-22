@@ -53,6 +53,8 @@ outputs an empty string and exits with error code 2.`,
 				Long:                  `Sets a configuration setting value.`,
 				RunE:                  configSetCommand,
 				DisableFlagsInUseLine: true,
+				SilenceErrors:         true,
+				SilenceUsage:          true,
 			},
 		},
 		{
